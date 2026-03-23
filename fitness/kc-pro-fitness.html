@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KC Pro Fitness - Forge Your Legacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --green: #39FF14;
+  --green-dim: #1a7a00;
+  --green-dark: #0d4d00;
+  --black: #080808;
+  --black2: #111111;
+  --black3: #1a1a1a;
+  --white: #ffffff;
+  --gray: #888888;
+  --gray-light: #cccccc;
+  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--green);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.1s;
+  mix-blend-mode: difference;
+}
+.cursor-follower {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transition: all 0.15s ease;
+  opacity: 0.5;
+}
+
+/* ===== NOISE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 5%;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: var(--transition);
+  background: transparent;
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.97);
+  border-bottom: 1px solid rgba(57,255,20,0.15);
+  backdrop-filter: blur(20px);
+  height: 65px;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--green); }
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--gray-light);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  transition: var(--transition);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--green); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--green);
+  color: var(--black) !important;
+  padding: 10px 24px;
+  font-weight: 700 !important;
+  letter-spacing: 2px;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--white) !important; color: var(--black) !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 26px; height: 2px; background: var(--green); display: block; transition: var(--transition); }
+
+/* ===== HERO ===== */
+#home {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80') center/cover no-repeat;
+  transform: scale(1.08);
+  transition: transform 8s ease;
+  filter: brightness(0.22) contrast(1.1);
+}
+#home:hover .hero-bg { transform: scale(1); }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(8,8,8,0.97) 0%, rgba(8,8,8,0.6) 55%, rgba(0,30,0,0.3) 100%);
+}
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(57,255,20,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57,255,20,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 5%;
+  max-width: 780px;
+  margin-top: 75px;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(57,255,20,0.08);
+  border: 1px solid rgba(57,255,20,0.3);
+  padding: 8px 18px;
+  margin-bottom: 28px;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green);
+  animation: fadeSlideUp 0.8s ease forwards;
+}
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.6); }
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 10vw, 9rem);
+  line-height: 0.92;
+  letter-spacing: 4px;
+  color: var(--white);
+  margin-bottom: 12px;
+  animation: fadeSlideUp 0.8s 0.15s ease both;
+}
+.hero-title .green { color: var(--green); display: block; }
+.hero-title .stroke {
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.3);
+  color: transparent;
+  display: block;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--gray);
+  font-weight: 400;
+  letter-spacing: 1px;
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 40px;
+  animation: fadeSlideUp 0.8s 0.3s ease both;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeSlideUp 0.8s 0.45s ease both;
+}
+.btn-primary {
+  background: var(--green);
+  color: var(--black);
+  padding: 16px 38px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  transform: translateX(-100%);
+  transition: transform 0.35s ease;
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: 15px 38px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: var(--transition);
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+}
+.btn-secondary:hover { border-color: var(--green); color: var(--green); }
+.hero-stats {
+  position: absolute;
+  right: 5%;
+  bottom: 10%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  animation: fadeSlideUp 0.8s 0.6s ease both;
+}
+.stat-item { text-align: right; }
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--green);
+  letter-spacing: 2px;
+}
+.stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.scroll-line {
+  width: 1.5px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--green), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-text {
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  color: var(--gray);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MARQUEE ===== */
+.marquee-section {
+  background: var(--green);
+  padding: 14px 0;
+  overflow: hidden;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  gap: 60px;
+  animation: marquee 25s linear infinite;
+  white-space: nowrap;
+}
+.marquee-track span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.marquee-track span::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--black);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== SECTION BASE ===== */
+section { padding: 110px 5%; }
+.section-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 16px;
+  position: relative;
+  padding-left: 30px;
+}
+.section-tag::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  width: 20px; height: 1px;
+  background: var(--green);
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+.section-desc {
+  font-size: 1rem;
+  color: var(--gray);
+  line-height: 1.8;
+  max-width: 580px;
+}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal { opacity: 0; transform: translateY(50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-60px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-left.active { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(60px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-right.active { opacity: 1; transform: translateX(0); }
+
+/* ===== ABOUT ===== */
+#about { background: var(--black2); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-image-wrap {
+  position: relative;
+}
+.about-image-main {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  filter: grayscale(20%) contrast(1.1);
+  display: block;
+}
+.about-image-accent {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  bottom: -40px;
+  right: -40px;
+  border: 4px solid var(--black2);
+  filter: grayscale(30%);
+}
+.about-badge {
+  position: absolute;
+  top: 30px;
+  right: -20px;
+  background: var(--green);
+  color: var(--black);
+  width: 110px; height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.about-badge .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+.about-badge .lbl {
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  text-align: center;
+  font-weight: 700;
+}
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+.about-feature {
+  background: rgba(57,255,20,0.04);
+  border: 1px solid rgba(57,255,20,0.12);
+  padding: 18px;
+  transition: var(--transition);
+}
+.about-feature:hover {
+  background: rgba(57,255,20,0.08);
+  border-color: rgba(57,255,20,0.3);
+  transform: translateY(-3px);
+}
+.about-feature i {
+  color: var(--green);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+.about-feature h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.about-feature p { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+
+/* ===== SERVICES ===== */
+#services { background: var(--black); }
+.services-header { margin-bottom: 60px; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.service-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  cursor: pointer;
+}
+.service-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+  filter: brightness(0.3) contrast(1.1) saturate(0.8);
+}
+.service-card:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.15) contrast(1.1) saturate(0.5);
+}
+.service-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px 28px;
+}
+.service-card-hover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  text-align: center;
+}
+.service-card:hover .service-card-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+.service-icon {
+  width: 60px; height: 60px;
+  background: var(--green);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+.service-icon i { color: var(--black); font-size: 1.3rem; }
+.service-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  color: rgba(57,255,20,0.08);
+  position: absolute;
+  top: 20px; right: 20px;
+  line-height: 1;
+}
+.service-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.service-card p { font-size: 0.85rem; color: var(--gray-light); line-height: 1.6; }
+.service-tag {
+  display: inline-block;
+  background: var(--green);
+  color: var(--black);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+}
+.service-hover-desc {
+  font-size: 0.85rem;
+  color: var(--gray-light);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* ===== PACKAGES ===== */
+#packages { background: var(--black3); }
+.packages-header { text-align: center; margin-bottom: 60px; }
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.package-card {
+  background: var(--black2);
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 42px 36px;
+  position: relative;
+  transition: var(--transition);
+  overflow: hidden;
+}
+.package-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  transition: var(--transition);
+}
+.package-card.featured { border-color: var(--green); background: rgba(57,255,20,0.03); }
+.package-card.featured::before { background: var(--green); }
+.package-card:hover { transform: translateY(-8px); border-color: rgba(57,255,20,0.4); }
+.package-card:hover::before { background: var(--green); }
+.featured-badge {
+  position: absolute;
+  top: 20px; right: -30px;
+  background: var(--green);
+  color: var(--black);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 36px;
+  transform: rotate(45deg);
+}
+.package-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+.package-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+.price-currency {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.price-amount {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--white);
+}
+.price-period {
+  font-size: 0.8rem;
+  color: var(--gray);
+  letter-spacing: 2px;
+}
+.package-features { list-style: none; margin-bottom: 36px; }
+.package-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.9rem;
+  color: var(--gray-light);
+}
+.package-features li i { color: var(--green); font-size: 0.8rem; flex-shrink: 0; }
+.package-features li.unavailable { opacity: 0.3; }
+.package-features li.unavailable i { color: var(--gray); }
+.btn-package {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  text-align: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: var(--white);
+  transition: var(--transition);
+}
+.btn-package:hover, .package-card.featured .btn-package {
+  background: var(--green);
+  color: var(--black);
+  border-color: var(--green);
+}
+
+/* ===== GALLERY ===== */
+#gallery { background: var(--black); }
+.gallery-header { margin-bottom: 50px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 280px);
+  gap: 4px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 2; }
+.gallery-item:nth-child(4) { grid-column: 3 / 5; grid-row: 2 / 3; }
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: grayscale(20%) brightness(0.85);
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: grayscale(0%) brightness(1) saturate(1.1);
+}
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+.gallery-item-overlay i { font-size: 2rem; color: var(--green); }
+
+/* ===== INSTAGRAM ===== */
+#instagram { background: var(--black2); padding: 80px 5%; }
+.insta-header { text-align: center; margin-bottom: 50px; }
+.insta-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  color: var(--green);
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+.insta-handle i { font-size: 1.8rem; }
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+}
+.insta-post {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+.insta-post img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(10%) brightness(0.85);
+  transition: var(--transition);
+}
+.insta-post:hover img { filter: grayscale(0%) brightness(1); transform: scale(1.05); }
+.insta-post-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.insta-post:hover .insta-post-overlay { opacity: 1; }
+.insta-post-overlay i { color: var(--green); font-size: 1.4rem; }
+.insta-post-overlay span { font-size: 0.75rem; color: var(--gray-light); letter-spacing: 2px; }
+
+/* ===== CTA BANNER ===== */
+.cta-banner {
+  background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1920&q=80') center/cover fixed;
+  position: relative;
+  padding: 120px 5%;
+  text-align: center;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+}
+.cta-banner-content { position: relative; z-index: 1; }
+.cta-banner h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: 4px;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.cta-banner h2 span { color: var(--green); }
+.cta-banner p { color: var(--gray); font-size: 1rem; max-width: 500px; margin: 0 auto 36px; line-height: 1.8; }
+
+/* ===== REVIEWS ===== */
+#reviews { background: var(--black3); }
+.reviews-header { margin-bottom: 60px; }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.review-card {
+  background: var(--black2);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 36px;
+  position: relative;
+  transition: var(--transition);
+}
+.review-card:hover {
+  border-color: rgba(57,255,20,0.2);
+  transform: translateY(-4px);
+}
+.review-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 20px; right: 24px;
+  font-size: 5rem;
+  color: rgba(57,255,20,0.1);
+  font-family: serif;
+  line-height: 1;
+}
+.review-stars { display: flex; gap: 4px; margin-bottom: 18px; }
+.review-stars i { color: var(--green); font-size: 0.85rem; }
+.review-text {
+  font-size: 0.9rem;
+  color: var(--gray-light);
+  line-height: 1.8;
+  margin-bottom: 28px;
+  font-style: italic;
+}
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.reviewer-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(57,255,20,0.3);
+}
+.reviewer-info h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.reviewer-info span { font-size: 0.75rem; color: var(--green); letter-spacing: 2px; }
+
+/* ===== ENQUIRY ===== */
+#enquiry {
+  background: var(--black2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+}
+.enquiry-visual {
+  background: url('https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=900&q=80') center/cover;
+  position: relative;
+  min-height: 700px;
+  display: flex;
+  align-items: flex-end;
+  padding: 60px;
+}
+.enquiry-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 100%);
+}
+.enquiry-visual-content { position: relative; z-index: 1; }
+.enquiry-visual h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.enquiry-visual h2 span { color: var(--green); }
+.enquiry-visual p { color: var(--gray); font-size: 0.9rem; line-height: 1.7; max-width: 380px; }
+.enquiry-form-wrap {
+  padding: 80px 60px;
+  background: var(--black3);
+}
+.enquiry-form-wrap h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+.enquiry-form-wrap h3 span { color: var(--green); }
+.enquiry-form-wrap p { color: var(--gray); font-size: 0.85rem; margin-bottom: 36px; }
+.form-group { margin-bottom: 20px; position: relative; }
+.form-group label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  padding: 14px 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  outline: none;
+  appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--green);
+  background: rgba(57,255,20,0.04);
+}
+.form-group select option { background: var(--black3); color: var(--white); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #25D366;
+  color: var(--white);
+  padding: 16px 36px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+  justify-content: center;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+}
+.btn-whatsapp:hover { background: #1db954; transform: translateY(-2px); }
+.btn-whatsapp i { font-size: 1.2rem; }
+
+/* ===== LOCATION ===== */
+#location { background: var(--black); padding: 100px 5%; }
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: start;
+}
+.location-info h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.location-info h2 span { color: var(--green); display: block; }
+.location-details { margin-bottom: 36px; }
+.location-detail {
+  display: flex;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  align-items: flex-start;
+}
+.location-detail-icon {
+  width: 44px; height: 44px;
+  background: rgba(57,255,20,0.08);
+  border: 1px solid rgba(57,255,20,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.location-detail-icon i { color: var(--green); font-size: 1rem; }
+.location-detail h4 {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 4px;
+}
+.location-detail p { font-size: 0.95rem; color: var(--gray-light); line-height: 1.5; }
+.map-embed {
+  width: 100%;
+  height: 480px;
+  border: none;
+  filter: grayscale(80%) contrast(1.1) invert(0.85) hue-rotate(120deg) brightness(0.7);
+  transition: filter 0.4s ease;
+}
+.map-embed:hover { filter: grayscale(20%) contrast(1.1); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(57,255,20,0.1);
+  padding: 80px 5% 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 60px;
+  padding-bottom: 60px;
+}
+.footer-brand .logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 3px;
+  color: var(--white);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 16px;
+}
+.footer-brand .logo span { color: var(--green); }
+.footer-brand p { font-size: 0.85rem; color: var(--gray); line-height: 1.8; margin-bottom: 24px; max-width: 280px; }
+.social-links { display: flex; gap: 12px; }
+.social-link {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+.social-link:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(57,255,20,0.08);
+}
+.footer-col h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  color: var(--white);
+  margin-bottom: 24px;
+  position: relative;
+  padding-bottom: 12px;
+}
+.footer-col h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 30px; height: 1.5px;
+  background: var(--green);
+}
+.footer-links { list-style: none; }
+.footer-links li {
+  margin-bottom: 10px;
+}
+.footer-links a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links a::before {
+  content: '';
+  width: 0; height: 1.5px;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+.footer-links a:hover { color: var(--green); }
+.footer-links a:hover::before { width: 14px; }
+.footer-newsletter input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  padding: 12px 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  margin-bottom: 10px;
+  transition: var(--transition);
+}
+.footer-newsletter input:focus { border-color: var(--green); }
+.footer-newsletter input::placeholder { color: var(--gray); }
+.footer-newsletter button {
+  width: 100%;
+  background: var(--green);
+  color: var(--black);
+  border: none;
+  padding: 12px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.footer-newsletter button:hover { background: var(--white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-bottom p { font-size: 0.8rem; color: var(--gray); }
+.footer-bottom span { color: var(--green); }
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 900;
+  width: 58px; height: 58px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.6rem;
+  text-decoration: none;
+  box-shadow: 0 6px 30px rgba(37,211,102,0.4);
+  animation: floatPulse 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+.whatsapp-float:hover { transform: scale(1.12); }
+@keyframes floatPulse {
+  0%, 100% { box-shadow: 0 6px 30px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 6px 50px rgba(37,211,102,0.7); }
+}
+
+/* ===== LOADING SCREEN ===== */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  letter-spacing: 6px;
+  margin-bottom: 40px;
+  animation: loaderPulse 1.5s ease infinite;
+}
+.loader-logo span { color: var(--green); }
+@keyframes loaderPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.loader-bar-wrap {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.loader-bar {
+  height: 100%;
+  background: var(--green);
+  width: 0;
+  animation: loadProgress 2s ease forwards;
+}
+@keyframes loadProgress {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+.loader-pct {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 4px;
+  color: var(--gray);
+  margin-top: 16px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .packages-grid { grid-template-columns: 1fr; max-width: 480px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-image-accent { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  #enquiry { grid-template-columns: 1fr; }
+  .enquiry-visual { min-height: 300px; }
+  .location-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr 1fr; }
+  .insta-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-stats { display: none; }
+  .services-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: auto; grid-row: auto; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    background: rgba(8,8,8,0.98);
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    z-index: 999;
+  }
+  .nav-links.open a { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">KC <span>PRO</span> FITNESS</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919876543210?text=Hello%2C%20I%20am%20interested%20in%20joining%20KC%20Pro%20Fitness.%20Please%20share%20more%20details." class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">KC <span>PRO</span> FITNESS</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#enquiry" class="nav-cta">Join Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Mumbai's Premier Fitness Destination</div>
+    <h1 class="hero-title">
+      <span>FORGE</span>
+      <span class="green">YOUR</span>
+      <span class="stroke">LEGACY</span>
+    </h1>
+    <p class="hero-sub">Transform your body, conquer your limits, and redefine what you are capable of. KC Pro Fitness is where champions are built.</p>
+    <div class="hero-buttons">
+      <a href="#enquiry" class="btn-primary"><span>Start Today</span></a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num" data-count="1200">0</div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="15">0</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="48">0</div>
+      <div class="stat-label">Expert Trainers</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <div class="scroll-text">Scroll</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span>Strength Training</span>
+    <span>CrossFit</span>
+    <span>Weight Loss</span>
+    <span>Cardio</span>
+    <span>Yoga</span>
+    <span>Zumba</span>
+    <span>Personal Training</span>
+    <span>MMA</span>
+    <span>Boxing</span>
+    <span>Nutrition Coaching</span>
+    <span>Strength Training</span>
+    <span>CrossFit</span>
+    <span>Weight Loss</span>
+    <span>Cardio</span>
+    <span>Yoga</span>
+    <span>Zumba</span>
+    <span>Personal Training</span>
+    <span>MMA</span>
+    <span>Boxing</span>
+    <span>Nutrition Coaching</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap reveal-left">
+      <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=800&q=80" alt="KC Pro Fitness Gym" class="about-image-main">
+      <img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?w=600&q=80" alt="Trainer" class="about-image-accent">
+      <div class="about-badge">
+        <span class="num">15+</span>
+        <span class="lbl">YEARS STRONG</span>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-title">NOT JUST A GYM.<br><span style="color:var(--green)">A MOVEMENT.</span></h2>
+      <p class="section-desc" style="margin-bottom:20px;">Founded in 2009, KC Pro Fitness has been Mumbai's most trusted transformation center. We combine cutting-edge equipment, world-class trainers, and a community-driven environment to help you break every barrier.</p>
+      <p class="section-desc">We believe fitness is not a destination — it is a lifestyle. Our 20,000 sq ft facility is engineered for performance, designed for results, and built for legends.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <i class="fas fa-dumbbell"></i>
+          <h4>Premium Equipment</h4>
+          <p>500+ machines and free weights from top global brands.</p>
+        </div>
+        <div class="about-feature">
+          <i class="fas fa-user-shield"></i>
+          <h4>Certified Trainers</h4>
+          <p>ACSM, NASM & ACE certified fitness professionals.</p>
+        </div>
+        <div class="about-feature">
+          <i class="fas fa-clock"></i>
+          <h4>24/7 Access</h4>
+          <p>Train on your schedule — we are always open for you.</p>
+        </div>
+        <div class="about-feature">
+          <i class="fas fa-utensils"></i>
+          <h4>Nutrition Plans</h4>
+          <p>Custom diet plans crafted by certified dietitians.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">WORLD-CLASS <span style="color:var(--green)">SERVICES</span></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800&q=80" alt="Strength Training">
+      <span class="service-num">01</span>
+      <div class="service-card-overlay">
+        <div class="service-tag">Popular</div>
+        <h3>Strength Training</h3>
+        <p>Build raw power and lean muscle mass.</p>
+      </div>
+      <div class="service-card-hover">
+        <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
+        <h3>Strength Training</h3>
+        <p class="service-hover-desc">Progressive overload techniques, compound lifts, and periodization programming designed to maximize muscle growth and functional strength.</p>
+        <a href="#enquiry" class="btn-primary" style="padding:10px 28px;font-size:0.8rem;"><span>Get Started</span></a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=800&q=80" alt="Cardio & HIIT">
+      <span class="service-num">02</span>
+      <div class="service-card-overlay">
+        <h3>Cardio & HIIT</h3>
+        <p>Burn fat, boost endurance, own your limits.</p>
+      </div>
+      <div class="service-card-hover">
+        <div class="service-icon"><i class="fas fa-fire"></i></div>
+        <h3>Cardio & HIIT</h3>
+        <p class="service-hover-desc">High-intensity interval training that maximizes calorie burn, improves cardiovascular health, and accelerates fat loss in minimum time.</p>
+        <a href="#enquiry" class="btn-primary" style="padding:10px 28px;font-size:0.8rem;"><span>Get Started</span></a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=800&q=80" alt="Personal Training">
+      <span class="service-num">03</span>
+      <div class="service-card-overlay">
+        <div class="service-tag">Premium</div>
+        <h3>Personal Training</h3>
+        <p>One-on-one sessions with elite coaches.</p>
+      </div>
+      <div class="service-card-hover">
+        <div class="service-icon"><i class="fas fa-user-tie"></i></div>
+        <h3>Personal Training</h3>
+        <p class="service-hover-desc">Dedicated expert coach designs every session around your goals, monitors your form, and tracks your progress for maximum results.</p>
+        <a href="#enquiry" class="btn-primary" style="padding:10px 28px;font-size:0.8rem;"><span>Get Started</span></a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=800&q=80" alt="Yoga & Wellness">
+      <span class="service-num">04</span>
+      <div class="service-card-overlay">
+        <h3>Yoga & Wellness</h3>
+        <p>Balance body, mind, and performance.</p>
+      </div>
+      <div class="service-card-hover">
+        <div class="service-icon"><i class="fas fa-spa"></i></div>
+        <h3>Yoga & Wellness</h3>
+        <p class="service-hover-desc">From Hatha to Vinyasa, our certified yoga instructors guide you toward flexibility, mindfulness, and total inner transformation.</p>
+        <a href="#enquiry" class="btn-primary" style="padding:10px 28px;font-size:0.8rem;"><span>Get Started</span></a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&q=80" alt="Boxing & MMA">
+      <span class="service-num">05</span>
+      <div class="service-card-overlay">
+        <div class="service-tag">New</div>
+        <h3>Boxing & MMA</h3>
+        <p>Channel aggression, build discipline and speed.</p>
+      </div>
+      <div class="service-card-hover">
+        <div class="service-icon"><i class="fas fa-fist-raised"></i></div>
+        <h3>Boxing & MMA</h3>
+        <p class="service-hover-desc">Learn striking, grappling, and self-defense from professional fighters. Build explosive power and unshakeable mental toughness.</p>
+        <a href="#enquiry" class="btn-primary" style="padding:10px 28px;font-size:0.8rem;"><span>Get Started</span></a>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <img src="https://images.unsplash.com/photo-1520877880798-5ee004e3f11e?w=800&q=80" alt="Group Classes">
+      <span class="service-num">06</span>
+      <div class="service-card-overlay">
+        <h3>Group Classes</h3>
+        <p>Energy-fueled sessions in a powerful community.</p>
+      </div>
+      <div class="service-card-hover">
+        <div class="service-icon"><i class="fas fa-users"></i></div>
+        <h3>Group Classes</h3>
+        <p class="service-hover-desc">Zumba, Kickboxing, Dance Fit, and more. Train with peers, fuel each other's energy, and make every session unforgettable.</p>
+        <a href="#enquiry" class="btn-primary" style="padding:10px 28px;font-size:0.8rem;"><span>Get Started</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="packages-header reveal">
+    <div class="section-tag">Membership Plans</div>
+    <h2 class="section-title">CHOOSE YOUR <span style="color:var(--green)">PLAN</span></h2>
+    <p class="section-desc" style="margin:0 auto;text-align:center;">Flexible memberships crafted to match every goal, schedule, and budget. No hidden fees, pure results.</p>
+  </div>
+  <div class="packages-grid">
+    <div class="package-card reveal">
+      <div class="package-name">Starter</div>
+      <div class="package-price">
+        <span class="price-currency">Rs</span>
+        <span class="price-amount">1,499</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <ul class="package-features">
+        <li><i class="fas fa-check"></i> Full Gym Access</li>
+        <li><i class="fas fa-check"></i> Cardio Equipment</li>
+        <li><i class="fas fa-check"></i> Locker Facility</li>
+        <li><i class="fas fa-check"></i> 2 Group Classes/Week</li>
+        <li class="unavailable"><i class="fas fa-times"></i> Personal Trainer</li>
+        <li class="unavailable"><i class="fas fa-times"></i> Diet Consultation</li>
+        <li class="unavailable"><i class="fas fa-times"></i> Supplement Discount</li>
+      </ul>
+      <a href="#enquiry" class="btn-package">Get Started</a>
+    </div>
+    <div class="package-card featured reveal">
+      <div class="featured-badge">Best Value</div>
+      <div class="package-name">Pro Elite</div>
+      <div class="package-price">
+        <span class="price-currency">Rs</span>
+        <span class="price-amount">2,999</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <ul class="package-features">
+        <li><i class="fas fa-check"></i> Full Gym Access</li>
+        <li><i class="fas fa-check"></i> All Cardio Equipment</li>
+        <li><i class="fas fa-check"></i> Premium Locker</li>
+        <li><i class="fas fa-check"></i> Unlimited Group Classes</li>
+        <li><i class="fas fa-check"></i> 4 PT Sessions/Month</li>
+        <li><i class="fas fa-check"></i> Diet Consultation</li>
+        <li class="unavailable"><i class="fas fa-times"></i> Supplement Discount</li>
+      </ul>
+      <a href="#enquiry" class="btn-package">Get Started</a>
+    </div>
+    <div class="package-card reveal">
+      <div class="package-name">Champion</div>
+      <div class="package-price">
+        <span class="price-currency">Rs</span>
+        <span class="price-amount">4,999</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <ul class="package-features">
+        <li><i class="fas fa-check"></i> Full Gym Access</li>
+        <li><i class="fas fa-check"></i> All Cardio Equipment</li>
+        <li><i class="fas fa-check"></i> VIP Locker Suite</li>
+        <li><i class="fas fa-check"></i> Unlimited Group Classes</li>
+        <li><i class="fas fa-check"></i> 12 PT Sessions/Month</li>
+        <li><i class="fas fa-check"></i> Monthly Diet Plan</li>
+        <li><i class="fas fa-check"></i> 20% Supplement Discount</li>
+      </ul>
+      <a href="#enquiry" class="btn-package">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-tag">Our Facility</div>
+    <h2 class="section-title">INSIDE <span style="color:var(--green)">KC PRO</span></h2>
+    <p class="section-desc">Step inside a world-class facility built for performance. Every corner is designed to inspire, challenge, and elevate.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80" alt="Main Gym Floor">
+      <div class="gallery-item-overlay"><i class="fas fa-expand-alt"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=80" alt="Weight Area">
+      <div class="gallery-item-overlay"><i class="fas fa-expand-alt"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80" alt="Cardio Zone">
+      <div class="gallery-item-overlay"><i class="fas fa-expand-alt"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?w=600&q=80" alt="Boxing Ring">
+      <div class="gallery-item-overlay"><i class="fas fa-expand-alt"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Yoga Studio">
+      <div class="gallery-item-overlay"><i class="fas fa-expand-alt"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=1200&q=80" alt="Training Zone">
+      <div class="gallery-item-overlay"><i class="fas fa-expand-alt"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="insta-header reveal">
+    <a href="https://www.instagram.com/kcprofitness" target="_blank" class="insta-handle">
+      <i class="fab fa-instagram"></i>@kcprofitness
+    </a>
+    <p class="section-desc" style="margin:0 auto;text-align:center;">Follow our journey. See real transformations, daily workouts, and behind-the-scenes motivation.</p>
+  </div>
+  <div class="insta-grid reveal">
+    <div class="insta-post">
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80" alt="Instagram Post">
+      <div class="insta-post-overlay"><i class="fab fa-instagram"></i><span>View Post</span></div>
+    </div>
+    <div class="insta-post">
+      <img src="https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=400&q=80" alt="Instagram Post">
+      <div class="insta-post-overlay"><i class="fab fa-instagram"></i><span>View Post</span></div>
+    </div>
+    <div class="insta-post">
+      <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80" alt="Instagram Post">
+      <div class="insta-post-overlay"><i class="fab fa-instagram"></i><span>View Post</span></div>
+    </div>
+    <div class="insta-post">
+      <img src="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=400&q=80" alt="Instagram Post">
+      <div class="insta-post-overlay"><i class="fab fa-instagram"></i><span>View Post</span></div>
+    </div>
+    <div class="insta-post">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80" alt="Instagram Post">
+      <div class="insta-post-overlay"><i class="fab fa-instagram"></i><span>View Post</span></div>
+    </div>
+    <div class="insta-post">
+      <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=400&q=80" alt="Instagram Post">
+      <div class="insta-post-overlay"><i class="fab fa-instagram"></i><span>View Post</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-content reveal">
+    <h2>READY TO <span>TRANSFORM</span> YOUR LIFE?</h2>
+    <p>Join over 1,200 members who have already taken the first step. Your strongest self is waiting.</p>
+    <a href="#enquiry" class="btn-primary"><span>Claim Free Trial</span></a>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-tag">Member Stories</div>
+    <h2 class="section-title">REAL RESULTS,<br><span style="color:var(--green)">REAL PEOPLE</span></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="review-text">"KC Pro Fitness completely changed my life. In just 6 months, I lost 18 kg and built muscle I never thought possible. The trainers are genuinely invested in your success."</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Reviewer" class="reviewer-avatar">
+        <div class="reviewer-info">
+          <h4>Rahul Mehta</h4>
+          <span>Member Since 2022</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="review-text">"The atmosphere here is electric. Every session pushes you beyond your limits. The equipment is top-tier, the trainers are knowledgeable, and the community is absolutely fantastic."</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Reviewer" class="reviewer-avatar">
+        <div class="reviewer-info">
+          <h4>Priya Sharma</h4>
+          <span>Member Since 2021</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+      </div>
+      <p class="review-text">"Best gym in Mumbai, hands down. The personal training sessions with Coach Arjun transformed not just my body but my mindset. Highly recommend the Champion plan."</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Reviewer" class="reviewer-avatar">
+        <div class="reviewer-info">
+          <h4>Vikram Patel</h4>
+          <span>Member Since 2020</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="review-text">"I was a complete beginner. The team at KC Pro made me feel welcome from day one. The yoga and group class programs are outstanding. I have never felt stronger or more confident."</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Reviewer" class="reviewer-avatar">
+        <div class="reviewer-info">
+          <h4>Anjali Desai</h4>
+          <span>Member Since 2023</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="review-text">"KC Pro's boxing program is exceptional. Coach Kiran is a phenomenal trainer. I have been competing for 2 years now and owe it all to the foundation built here."</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Reviewer" class="reviewer-avatar">
+        <div class="reviewer-info">
+          <h4>Sameer Khan</h4>
+          <span>Member Since 2021</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      </div>
+      <p class="review-text">"The nutrition consultation alone is worth every rupee. Combined with their structured training, I have completely overhauled my health. KC Pro is a life investment, not just a gym."</p>
+      <div class="reviewer">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Reviewer" class="reviewer-avatar">
+        <div class="reviewer-info">
+          <h4>Meera Joshi</h4>
+          <span>Member Since 2022</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section id="enquiry" style="padding:0;">
+  <div class="enquiry-visual">
+    <div class="enquiry-visual-content reveal-left">
+      <div class="section-tag">Get In Touch</div>
+      <h2>START YOUR<br><span>TRANSFORMATION</span><br>TODAY</h2>
+      <p>Fill out the form and our team will reach out via WhatsApp within 30 minutes. Your first session consultation is completely free.</p>
+    </div>
+  </div>
+  <div class="enquiry-form-wrap reveal-right">
+    <h3>ENQUIRE <span>NOW</span></h3>
+    <p>We will contact you within 30 minutes via WhatsApp</p>
+    <div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="fname" placeholder="Your first name">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lname" placeholder="Your last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>WhatsApp Number</label>
+        <input type="tel" id="phone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Interested In</label>
+        <select id="interest">
+          <option value="">Select a program</option>
+          <option>Strength Training</option>
+          <option>Weight Loss</option>
+          <option>Personal Training</option>
+          <option>Yoga & Wellness</option>
+          <option>Boxing & MMA</option>
+          <option>Group Classes</option>
+          <option>Nutrition Coaching</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Membership Plan</label>
+        <select id="plan">
+          <option value="">Select a plan</option>
+          <option>Starter - Rs 1,499/month</option>
+          <option>Pro Elite - Rs 2,999/month</option>
+          <option>Champion - Rs 4,999/month</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea id="message" placeholder="Tell us about your fitness goals..."></textarea>
+      </div>
+      <button class="btn-whatsapp" id="whatsappBtn">
+        <i class="fab fa-whatsapp"></i>
+        Send via WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-grid">
+    <div class="reveal-left">
+      <div class="section-tag">Find Us</div>
+      <h2 class="location-info" style="font-family:'Bebas Neue',sans-serif;font-size:3.5rem;letter-spacing:3px;line-height:1.1;margin-bottom:24px;">
+        VISIT <span style="color:var(--green);display:block;">KC PRO FITNESS</span>
+      </h2>
+      <div class="location-details">
+        <div class="location-detail">
+          <div class="location-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Address</h4>
+            <p>Shop No. 12, KC Complex, Andheri West,<br>Mumbai, Maharashtra 400058</p>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon"><i class="fas fa-phone-alt"></i></div>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>Email</h4>
+            <p>info@kcprofitness.in</p>
+          </div>
+        </div>
+        <div class="location-detail">
+          <div class="location-detail-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Hours</h4>
+            <p>Monday - Friday: 5:00 AM - 11:00 PM<br>Saturday - Sunday: 6:00 AM - 10:00 PM</p>
+          </div>
+        </div>
+      </div>
+      <a href="https://wa.me/919876543210" target="_blank" class="btn-whatsapp" style="text-decoration:none;display:inline-flex;width:auto;padding:14px 32px;">
+        <i class="fab fa-whatsapp"></i> Chat With Us
+      </a>
+    </div>
+    <div class="reveal-right">
+      <iframe class="map-embed"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.9087760506474!2d72.83129641490227!3d19.136148987037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b7c8a80c1e35%3A0xda0c0d5b3e76bb0a!2sAndheri%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="KC Pro Fitness Location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo">KC <span>PRO</span> FITNESS</a>
+      <p>Mumbai's premier fitness destination since 2009. We build champions, one rep at a time. Forge your legacy with us.</p>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="https://wa.me/919876543210" class="social-link"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packages">Membership</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#enquiry">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul class="footer-links">
+        <li><a href="#services">Strength Training</a></li>
+        <li><a href="#services">Cardio & HIIT</a></li>
+        <li><a href="#services">Personal Training</a></li>
+        <li><a href="#services">Yoga & Wellness</a></li>
+        <li><a href="#services">Boxing & MMA</a></li>
+        <li><a href="#services">Group Classes</a></li>
+        <li><a href="#services">Nutrition Coaching</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p style="font-size:0.8rem;color:var(--gray);margin-bottom:16px;line-height:1.7;">Get workout tips, nutrition advice, and exclusive member offers delivered to your inbox.</p>
+      <div class="footer-newsletter">
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>2025 <span>KC Pro Fitness</span>. All Rights Reserved.</p>
+    <p>Designed for Champions. Built for <span>Mumbai</span>.</p>
+  </div>
+</footer>
+
+<script>
+// ===== LOADER =====
+let pct = 0;
+const loaderInterval = setInterval(() => {
+  pct += Math.random() * 15;
+  if (pct >= 100) { pct = 100; clearInterval(loaderInterval); }
+  document.getElementById('loaderPct').textContent = Math.floor(pct) + '%';
+}, 120);
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2200);
+});
+
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursorFollower');
+let mouseX = 0, mouseY = 0, follX = 0, follY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX - 6 + 'px';
+  cursor.style.top = mouseY - 6 + 'px';
+});
+function animateCursor() {
+  follX += (mouseX - follX) * 0.12;
+  follY += (mouseY - follY) * 0.12;
+  follower.style.left = follX - 18 + 'px';
+  follower.style.top = follY - 18 + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a, button, .service-card, .gallery-item, .insta-post').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    follower.style.transform = 'scale(1.5)';
+    follower.style.borderColor = 'rgba(57,255,20,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    follower.style.transform = 'scale(1)';
+    follower.style.borderColor = 'var(--green)';
+  });
+});
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ===== HAMBURGER =====
+const ham = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+ham.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// ===== SCROLL REVEAL =====
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('active'), i * 80);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ===== COUNTER ANIMATION =====
+const counters = document.querySelectorAll('[data-count]');
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const target = +entry.target.dataset.count;
+      const step = target / 60;
+      let current = 0;
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(interval); }
+        entry.target.textContent = Math.floor(current).toLocaleString();
+      }, 25);
+      counterObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObs.observe(c));
+
+// ===== WHATSAPP FORM =====
+document.getElementById('whatsappBtn').addEventListener('click', () => {
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const interest = document.getElementById('interest').value;
+  const plan = document.getElementById('plan').value;
+  const message = document.getElementById('message').value.trim();
+
+  if (!fname || !phone) {
+    alert('Please fill in your name and WhatsApp number to proceed.');
+    return;
+  }
+
+  const text = `Hello KC Pro Fitness!%0A%0A*New Enquiry*%0A%0AName: ${fname} ${lname}%0APhone: ${phone}%0AEmail: ${email || 'Not provided'}%0AInterest: ${interest || 'Not selected'}%0APlan: ${plan || 'Not selected'}%0AMessage: ${message || 'None'}%0A%0AI would like to know more about joining KC Pro Fitness.`;
+  window.open(`https://wa.me/919876543210?text=${text}`, '_blank');
+});
+
+// ===== PARALLAX HERO =====
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const heroBg = document.getElementById('heroBg');
+  if (heroBg && scrolled < window.innerHeight) {
+    heroBg.style.transform = `scale(1.08) translateY(${scrolled * 0.4}px)`;
+  }
+});
+
+// ===== SMOOTH ACTIVE NAV =====
+const sections = document.querySelectorAll('section[id], div[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    const top = sec.offsetTop - 100;
+    if (window.scrollY >= top) current = sec.getAttribute('id');
+  });
+  navAs.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
